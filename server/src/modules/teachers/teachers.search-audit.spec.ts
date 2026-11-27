@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { ForbiddenException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -197,6 +199,7 @@ function createService(fixtures: ReturnType<typeof teacherFixture>[]) {
         service: new TeacherDirectoryService(
             prisma,
             new TeacherApplicantAccessService(parentChildAccess),
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         ),
     };
 }

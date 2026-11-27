@@ -1,3 +1,4 @@
+import { SubscriptionAccessBanner } from './SubscriptionAccessBanner.jsx';
 import { ClassroomTodaySection } from '../sections/ClassroomTodaySection.jsx';
 import { HomeworkSection } from '../sections/Homework/HomeworkSection.jsx';
 import { JournalSection } from '../sections/Journal/JournalSection.jsx';
@@ -127,6 +128,8 @@ export function AccountPanel({
                     </span>
                 </div>
             </header>
+
+            {role === 'teacher' && <SubscriptionAccessBanner onOpenSection={onOpenSection} activeSection={activeSection} />}
 
             {stats.length > 0 &&
                 !isTeacherStudentsSection &&

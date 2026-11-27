@@ -33,6 +33,7 @@ export const API = {
     subscriptionMe: `${NODE_API_BASE}/subscriptions/me`,
     subscriptionTestCheckout: `${NODE_API_BASE}/subscriptions/test-checkout`,
     subscriptionLive: `${NODE_API_BASE}/subscriptions/live`,
+    subscriptionAccess: `${NODE_API_BASE}/subscriptions/access`,
     subscriptionCheckout: `${NODE_API_BASE}/subscriptions/checkout`,
     platformIdentity: `${NODE_API_BASE}/platform-identity`,
     adminPlatformIdentity: `${NODE_API_BASE}/admin/platform-identity`,

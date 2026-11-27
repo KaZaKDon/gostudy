@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { ForbiddenException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -106,6 +108,7 @@ describe('AccessibilityApplicationsService', () => {
             prisma,
             notifications,
             parentAccess(true),
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.create(student, {
@@ -145,6 +148,7 @@ describe('AccessibilityApplicationsService', () => {
             prisma,
             {} as NotificationsService,
             parentAccess(true),
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.create(student, {
@@ -160,6 +164,7 @@ describe('AccessibilityApplicationsService', () => {
             prisma,
             {} as NotificationsService,
             access,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.create(parent, {
@@ -186,6 +191,7 @@ describe('AccessibilityApplicationsService', () => {
             prisma,
             {} as NotificationsService,
             access,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.confirm(parent, 31))

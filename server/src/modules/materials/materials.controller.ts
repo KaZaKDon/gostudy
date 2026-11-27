@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -65,6 +66,7 @@ export class MaterialsController {
 
     @Post()
     @UseInterceptors(FilesInterceptor('files[]', MATERIAL_MAX_FILES))
+    @PaidTeacherAction()
     create(
         @CurrentUser() user: SessionUser,
         @Body() input: CreateMaterialDto,
@@ -74,6 +76,7 @@ export class MaterialsController {
     }
 
     @Patch(':id')
+    @PaidTeacherAction()
     update(
         @CurrentUser() user: SessionUser,
         @Param('id', ParseIntPipe) materialId: number,
@@ -83,6 +86,7 @@ export class MaterialsController {
     }
 
     @Post(':id/submit-moderation')
+    @PaidTeacherAction()
     submitModeration(
         @CurrentUser() user: SessionUser,
         @Param('id', ParseIntPipe) materialId: number,
@@ -107,6 +111,7 @@ export class MaterialsController {
     }
 
     @Post(':id/assign')
+    @PaidTeacherAction()
     assign(
         @CurrentUser() user: SessionUser,
         @Param('id', ParseIntPipe) materialId: number,

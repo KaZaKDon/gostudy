@@ -1,5 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { isDeepStrictEqual } from 'node:util';
 import type { RequestMetadata } from '../../common/http/request-metadata';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import type { Prisma } from '../../generated/prisma/client';
@@ -98,7 +99,10 @@ export class LiveSubscriptionsService {
             if (order.status === 'paid') return;
             const tariff = order.tariff as unknown as TariffSnapshot;
             const calculation = calculateOrder(tariff, order.extraBlocks);
-            if (calculation.amount !== amount || JSON.stringify(prepaymentReceipt(tariff, order.extraBlocks)) !== JSON.stringify(details.receipt)) {
+            const expectedReceipt = prepaymentReceipt(tariff, order.extraBlocks);
+            const expectedReceiptEncoded = encodeURIComponent(JSON.stringify(expectedReceipt));
+            if (calculation.amount !== amount || !isDeepStrictEqual(expectedReceipt, details.receipt)
+                || expectedReceiptEncoded !== details.receiptEncoded) {
                 throw new BadRequestException('Снимок тарифа или чека не совпадает');
             }
             await tx.$queryRaw`SELECT pg_advisory_xact_lock(83104, ${order.userId}::integer)::text`;

@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import {
     afterEach,
     beforeEach,
@@ -107,7 +109,9 @@ describe('LessonChangesService', () => {
 
     it('creates a cancellation request for the other participant', async () => {
         const { prisma, transaction } = createPrisma();
-        const service = new LessonChangesService(prisma, notifications, finance);
+        const service = new LessonChangesService(prisma, notifications, finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
         const result = await service.requestChange(teacher, {
             lesson_id: 15,
             request_type: 'cancel',
@@ -149,7 +153,9 @@ describe('LessonChangesService', () => {
             lesson,
         };
         const { prisma, transaction } = createPrisma(request);
-        const service = new LessonChangesService(prisma, notifications, finance);
+        const service = new LessonChangesService(prisma, notifications, finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
         const result = await service.respondChange(teacher, {
             request_id: 40,
             decision: 'approve',
@@ -209,7 +215,9 @@ describe('LessonChangesService', () => {
             lesson,
         };
         const { prisma, transaction } = createPrisma(request);
-        const service = new LessonChangesService(prisma, notifications, finance);
+        const service = new LessonChangesService(prisma, notifications, finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
         const result = await service.withdrawChange(teacher, {
             request_id: 40,
         });
@@ -236,6 +244,7 @@ describe('LessonChangesService', () => {
             {} as PrismaService,
             notifications,
             finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.respondChange(teacher, {

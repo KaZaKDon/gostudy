@@ -1,3 +1,5 @@
+import { enrollmentTransaction } from '../../common/subscription-access/enrollment-transaction';
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import {
     BadRequestException,
     ConflictException,
@@ -39,6 +41,7 @@ export class AccessibilityApplicationsService {
         private readonly prisma: PrismaService,
         private readonly notifications: NotificationsService,
         private readonly parentChildAccess: ParentChildAccessService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async create(user: SessionUser, input: CreateAccessibilityApplicationDto) {
@@ -187,6 +190,7 @@ export class AccessibilityApplicationsService {
         const now = new Date();
 
         const result = await this.prisma.$transaction(async (transaction) => {
+            if (input.decision === 'accepted') await this.subscriptionAccess.assertCanWork(user.id, transaction);
             await this.expireAccepted(transaction);
             const application = await transaction.accessibilityApplication.findFirst({
                 where: {
@@ -291,7 +295,8 @@ export class AccessibilityApplicationsService {
             });
             throw new ConflictException('Срок подтверждения заявки истёк');
         }
-        await this.prisma.$transaction(async (transaction) => {
+        await enrollmentTransaction(this.prisma, this.subscriptionAccess, application.teacherId, async (transaction) => {
+            await this.subscriptionAccess.assertCanAddStudent(transaction, application.teacherId, application.studentId);
             await transaction.accessibilityApplication.update({
                 where: { id: application.id },
                 data: {
@@ -330,7 +335,7 @@ export class AccessibilityApplicationsService {
                 targetEntityId: application.id,
                 dedupeKey: `accessibility-application:${application.id}:confirmed`,
             });
-        }, { isolationLevel: 'Serializable' });
+        });
         return { success: true, message: 'Условия подтверждены' };
     }
 

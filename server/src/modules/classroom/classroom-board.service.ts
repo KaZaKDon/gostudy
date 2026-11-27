@@ -1,3 +1,4 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import {
     ConflictException,
     ForbiddenException,
@@ -26,6 +27,7 @@ export class ClassroomBoardService {
     constructor(
         private readonly prisma: PrismaService,
         private readonly realtime: ClassroomRealtimeService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async getState(user: SessionUser, input: ClassroomBoardQueryDto) {
@@ -195,6 +197,7 @@ export class ClassroomBoardService {
             throw new ConflictException('Рисовать можно только во время урока');
         }
 
+        if (requireActive) await this.subscriptionAccess.assertCanWork(lesson.teacherId);
         return lesson;
     }
 }

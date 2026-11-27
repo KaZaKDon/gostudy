@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -28,6 +29,7 @@ export class LessonsController {
 
     @Post()
     @HttpCode(HttpStatus.CREATED)
+    @PaidTeacherAction()
     async create(
         @CurrentUser() user: SessionUser,
         @Body() input: CreateLessonDto,

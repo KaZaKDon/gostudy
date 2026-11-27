@@ -1,0 +1,257 @@
+[
+  {
+    "path": "server/src/app.module.ts",
+    "before": "4e01df3322c3652da49bb75b6e707db27cc45b167d238c7d9078fa3f3db410ec",
+    "after": "19c72a40090763e51f3e5f62139489f0606d99f0219a5e00c64e0dad7e3f3762"
+  },
+  {
+    "path": "server/src/common/subscription-access/enrollment-transaction.ts",
+    "before": null,
+    "after": "a6a9a525b4d4abd5b87eab3fcfe7a958f357df4faef5d7ee0acc5ce212b8ac17"
+  },
+  {
+    "path": "server/src/common/subscription-access/paid-teacher-action.ts",
+    "before": null,
+    "after": "8d4c08f54f00ef9cf18b31f450f8f2cc640b6213ff368b6a208151510c5dabe2"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.interceptor.spec.ts",
+    "before": null,
+    "after": "22fa722d5dd024c3e0f161788d04b764d7857d98d5d8eea5e075513b3d94698c"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.interceptor.ts",
+    "before": null,
+    "after": "90230dd8d1df70335d674245be0c1adca818b62f0406b4a7ca71601162f6d3a2"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.module.ts",
+    "before": null,
+    "after": "c169ab0a03889f2b7ab09c701d9f3f77ad0f63a0630b35803cde1083d4848cd8"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.service.spec.ts",
+    "before": null,
+    "after": "1af0ef04bface36263c122dbb205834f6530cab2919ab247fec9bda51c6011b1"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.service.ts",
+    "before": null,
+    "after": "9d41f1fa80bdffc837cd97b4498d308604cb8e6c38a8b88c1a0bf1b78076147b"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-access.settings.ts",
+    "before": null,
+    "after": "30223dafcd310abae8871d42ef55698a67b83ad0457aca34627839dd26b01ecb"
+  },
+  {
+    "path": "server/src/common/subscription-access/subscription-resources.spec.ts",
+    "before": null,
+    "after": "d67405aefa06b40ee6f0911aacbcd242853fc0aa0fdb828dbb9276eedea4ee29"
+  },
+  {
+    "path": "server/src/config/validate-environment.ts",
+    "before": "7146423febf4354483012edc17fbbd795cf907815f2fdf675b8c219b7413ed67",
+    "after": "7675c07645f65b8314a7b92c567e2f9c466273319e8e922fb416396f80bdc05b"
+  },
+  {
+    "path": "server/src/modules/accessibility-applications/accessibility-applications.service.spec.ts",
+    "before": "07e18fea58954c97750bb31692c53e1b81a07fb9c0e34a9f1780e2f82da568d7",
+    "after": "4a880bb47f55587b23c147f05bb8c5b3ee9117a19a9e4fac28850c18375fecbb"
+  },
+  {
+    "path": "server/src/modules/accessibility-applications/accessibility-applications.service.ts",
+    "before": "a0d0b6c96a99e80740a89ee3c050768ecbf62f4490d5bb1e410e93cf0aea417d",
+    "after": "98f5ddbbb2026dff2cd681e6126296e3f92de16f868263b3d0bc7d39ae61a9ad"
+  },
+  {
+    "path": "server/src/modules/accessibility-program/accessibility-program.controller.ts",
+    "before": "aa19a0a4ed356584cd2a0c7ce608e1cf45d3fc24476e7351abf3b0076d939d73",
+    "after": "ef6983f312e21b6421e305c71d042246f5b0222269986a89a21eb97437d061de"
+  },
+  {
+    "path": "server/src/modules/classroom/classroom-board.service.spec.ts",
+    "before": "ad180cc5f6121595a0d5e106dc7ef0de57a7597c3f895edca3b598f44288e3ad",
+    "after": "c9f59e13a5ff40841149df3afb9c74888159cc05648d605bfc6864930d9f4176"
+  },
+  {
+    "path": "server/src/modules/classroom/classroom-board.service.ts",
+    "before": "e2bb1aadc1dddb8d3b8e53a0cb9fb4993f24104faaff36ab9ac18e883474ce6c",
+    "after": "efb8cdfbd576b714258c95959560455c075f88c7e3736bc196576d128c021fec"
+  },
+  {
+    "path": "server/src/modules/classroom/classroom-media-access.spec.ts",
+    "before": "006832cc22d2ec297dddbab6c0d7cb19631d3d13d760eb4d767b3a90a545624d",
+    "after": "f74c50467b5be16d4131c92dba6dd0aaa73d0d88866591cfeabe0b716ce51d51"
+  },
+  {
+    "path": "server/src/modules/classroom/classroom.service.spec.ts",
+    "before": "dde7aa20fab33585487d74c653f7af88957dce78f9632d5f277a5a0f24fcfbc2",
+    "after": "e27b869044e510c7760fade9ef80e60606f17adca4265ae38be578d1709343e1"
+  },
+  {
+    "path": "server/src/modules/classroom/classroom.service.ts",
+    "before": "cd4c2cc3a83ca3cd8c1d0b9e383c1d8078ddd7534c284d630ed5532d792a8bd6",
+    "after": "36faff4730296b30726b41c5476f70c04700e6dd3ec2d88cb23a3e3df299766a"
+  },
+  {
+    "path": "server/src/modules/homework/homework.controller.ts",
+    "before": "5cfef82b4b88e5b6fd1361b8617dfd3ffa6b36f34093a275fefee2710ea56eab",
+    "after": "1225086732a28e183c8b4d1fc67c7f5112be2d091e35e5d9334aebc2c9073fd1"
+  },
+  {
+    "path": "server/src/modules/journal/journal.controller.ts",
+    "before": "6df38c6c609bf1be9124c746a243f0f2b7f333007c5b62b561293d3844d5bf69",
+    "after": "60f41cf3208c3e212f1606583bfeb88810d889a1acc3912ddf442a90ce8fce6b"
+  },
+  {
+    "path": "server/src/modules/materials/materials.controller.ts",
+    "before": "f36d43c9fbc71804ae9b57c7cbf5c05c6738f4f615773de4ffd214f1b3901b48",
+    "after": "9c3002ff8971a4d38a154e136138811670d117d711fbf45b45f5d2521c1c69b9"
+  },
+  {
+    "path": "server/src/modules/messages/messages.controller.ts",
+    "before": "da6204f655c84d6909d962e1e796327815be6a225e6807d0537b0bd3a4643249",
+    "after": "2a5577304da62a9c00e01a299841bc31826b90093074004d366730820b622317"
+  },
+  {
+    "path": "server/src/modules/schedule/lesson-changes.service.spec.ts",
+    "before": "a256c29e93191688394e36ebc9125d38f69db5a1f630a1592bf857f5a0280168",
+    "after": "e4b60bcc49bd771a9d7c629a8c9e91201bc40ea0712f8c74938dc35d7f91c166"
+  },
+  {
+    "path": "server/src/modules/schedule/lesson-changes.service.ts",
+    "before": "e8784bb314daccc544d1d293e5c6ea2185d3f7c8bd56c2437844e41d1301f41b",
+    "after": "a581d041c314ba31213d658d76c0bfc0e8debe0f210eee1d28599513d835d569"
+  },
+  {
+    "path": "server/src/modules/schedule/lessons.controller.ts",
+    "before": "e21c79e50135a69b6ac4113a2809a44bd74f325f09af98bf0cb3443fd305cee5",
+    "after": "b59b15991c5acfc2afe4ac112d7f5ebf2bba9bd708c17269c706a57c0fc68d42"
+  },
+  {
+    "path": "server/src/modules/subscriptions/live-subscriptions.service.spec.ts",
+    "before": "53291b870e6cbf7c279341f3bc6d1a58c64444f8f95ea51ea2178026bf2155a0",
+    "after": "65655ef08d7185109070fb5fa249dd6131750e7fa3898c5697494333d6b388ae"
+  },
+  {
+    "path": "server/src/modules/subscriptions/live-subscriptions.service.ts",
+    "before": "40435d483398a54920183dd36e8e64783b5536b1f1107cc0606225f3e4fbfa3a",
+    "after": "20b28102c3e2f3814e4a96c504a58a5951bbdfad905f19acdd7634c1a692deb3"
+  },
+  {
+    "path": "server/src/modules/subscriptions/robokassa-live-settings.ts",
+    "before": "488f3ff01db5582e22d9eed6df492b3adcec9743697105b6d52c73b07b9980f8",
+    "after": "01e49bcff66371abd102e1db6f141c0317b7b3aabb6ce8d0f011d9abda018be1"
+  },
+  {
+    "path": "server/src/modules/subscriptions/subscription-access.controller.ts",
+    "before": null,
+    "after": "a149a9ed1f484bc524bff05bd5e05bfd4682a58af7318cf80d8b18d4a8ab0170"
+  },
+  {
+    "path": "server/src/modules/subscriptions/subscriptions.module.ts",
+    "before": "ec2d6efdc411a0be346ef639af5a5810103a8115b24aca79dbc038f2ee6dcc87",
+    "after": "7db75e4b35147944286ec2680432a72188bdc416c92957aa5a164a9782e12ada"
+  },
+  {
+    "path": "server/src/modules/teachers/teacher-directory.service.spec.ts",
+    "before": "aa320d76e9868d4a1304a0436ba0ddd5fec7c56c6b5ab51fe55d2628f1861061",
+    "after": "0e48bc8f226555c5c57199b1fc9d427f1d7531bf7c487b781463b995ccfae668"
+  },
+  {
+    "path": "server/src/modules/teachers/teacher-directory.service.ts",
+    "before": "11583b33203dcc70e718adca6251f55b94042b3b79b766338b7433a2d21e9f56",
+    "after": "aec2bb5ecb542d45ec6267d1775f45d1abab32978df143482815d3fe0c81b6cf"
+  },
+  {
+    "path": "server/src/modules/teachers/teacher-relations.service.spec.ts",
+    "before": "633118ee64c175f305096cb0d57bd7fac093fad94ecd102fa69a4ef1df8c4901",
+    "after": "4bca0f48987fabf5abdc236cc1036b13edcae1fea35722dcbd38a24fc678d724"
+  },
+  {
+    "path": "server/src/modules/teachers/teacher-relations.service.ts",
+    "before": "7d3924840c365c9264157bd6f083afbfd4be4b2e47665356493fadf64393ed20",
+    "after": "9b63135cff0405b3e4a08f2c1185adc419751a03254ea4d64b5a2f6f6cb08a26"
+  },
+  {
+    "path": "server/src/modules/teachers/teachers.search-audit.spec.ts",
+    "before": "85ca700c204767bbba6dfeafe662aaf942442724f64a10c4ad1d5010092030c9",
+    "after": "7f515b4ccd6cb752ce53e7c7389cfeb89e945e7ac7f0d09b834275eece4acf65"
+  },
+  {
+    "path": "server/scripts/check-subscription-access-config.cjs",
+    "before": null,
+    "after": "e2440b1366b09e3796b2f338df4e60f0ffc05f78d230024c677f712df6b9e451"
+  },
+  {
+    "path": "server/scripts/check-subscription-access-http.cjs",
+    "before": null,
+    "after": "c81d70bd375c09a84330299e4a7e393415ccbb4effa1792af8f7d1b0bd3b986d"
+  },
+  {
+    "path": "server/scripts/check-subscription-access-postgres.cjs",
+    "before": null,
+    "after": "baf7f7e9be911afedf92f5bd1ee61584889032075a07229c0b4bd0b9f949dc5e"
+  },
+  {
+    "path": "server/scripts/check-subscription-postgres.cjs",
+    "before": "a890432ba756bc9df98238cd70f1337b71fb796b69a65bff96071bb47d9d59c1",
+    "after": "987148cd90cf26fddc54c26e3a13e845051f574f705170dee5c2db13549f614a"
+  },
+  {
+    "path": "src/api/api.js",
+    "before": "3c4f7d602ff65b9fcf93d57904cf397c4e04ec2ee838e30be0f2f6bdd43f1209",
+    "after": "9bbdf3410776c3283f79babfaf57e545fe1169ce9a7824c92ee56f6bab42402f"
+  },
+  {
+    "path": "src/pages/Account/components/AccountPanel.jsx",
+    "before": "f818f336e0572d5a231d813b08dc56ef6dd6349397eec3e7702c60c78d5e0e3f",
+    "after": "d26c45d3cf17d2d020baa53927a0fa8ec186580f23b931112989795b857d6aac"
+  },
+  {
+    "path": "src/pages/Account/components/SubscriptionAccessBanner.css",
+    "before": null,
+    "after": "8a79f4af1822d6eb032fe9a8f01dd6c8b01740f2366e814118478f544b730d69"
+  },
+  {
+    "path": "src/pages/Account/components/SubscriptionAccessBanner.jsx",
+    "before": null,
+    "after": "06c7b95444936ade6fe52fab5151789ca3e727efd4c346225f96010e5f9f574e"
+  },
+  {
+    "path": "src/pages/Classroom/ClassroomPage.jsx",
+    "before": "36537b46289880ba36cc96f80d4ff09868bd7c9bd5a8caf4eefcda0c7fb66844",
+    "after": "f3fafe509f3447972f9043517fbea66c0d69f0cb3db6814656f0d54da02e33da"
+  },
+  {
+    "path": "src/pages/Classroom/components/ClassroomWorkspace.jsx",
+    "before": "3eec4801647220841899b2c6e78b01d9cb6d88e76db91cf04a938e0d5c969852",
+    "after": "91b7b7ec9a5b09eadfae2b14c5e56a1381d5f5f135513e5d230af4b00b774b02"
+  },
+  {
+    "path": "src/pages/Classroom/hooks/useClassroomMedia.js",
+    "before": "e37ff50141d15d0c58074d32089647d1fc3f849155594c633e86257f3de0e328",
+    "after": "baf052f912911f06e31f1f8cf1227a097efde456a13a191e5265b678f00f0631"
+  },
+  {
+    "path": "shared/legal/manifest.json",
+    "before": "1f692225f9c3ec8246dc46540fca1c683e7dce5470da26dc45ba8d127d425a71",
+    "after": "cb322f7ea2c608663c75284c91a4acaf56364d7dd55c318d31acbbd33ae4a46c"
+  },
+  {
+    "path": "shared/legal/tariffs.md",
+    "before": "8a31c2fec6cc63365e14d3527da9e8abf05e29196dee737b1e1dc0f458cdc8e6",
+    "after": "19b8e7051f2714fb699761a4280755957e76a65b198e2588d3c67760796d6b25"
+  },
+  {
+    "path": "deploy/SUBSCRIPTION_ACCESS_RU.md",
+    "before": null,
+    "after": "8392384245094a67e30d78e1d2ab2dc4d9dd31ad73acea29adfb15b0db3332f5"
+  },
+  {
+    "path": "docs/SUBSCRIPTION_ACCESS_VALIDATION_2026-11-06.md",
+    "before": null,
+    "after": "14fa1010d9fb1a174bcfbd5df053b71d7dd5f7222c150ad58d9a9a1bdb15aa05"
+  }
+]

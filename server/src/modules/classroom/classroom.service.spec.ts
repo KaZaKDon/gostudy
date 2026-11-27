@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { ForbiddenException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -86,6 +88,7 @@ describe('ClassroomService', () => {
             {} as HomeworkService,
             {} as ClassroomRealtimeService,
             finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.finish(student, 12))
@@ -155,6 +158,7 @@ describe('ClassroomService', () => {
             {} as HomeworkService,
             realtime,
             finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         const result = await service.finish(teacher, 12);
@@ -250,6 +254,7 @@ describe('ClassroomService', () => {
             {} as HomeworkService,
             realtime,
             finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.deleteFile(teacher, {
@@ -306,6 +311,7 @@ describe('ClassroomService', () => {
             {} as HomeworkService,
             {} as ClassroomRealtimeService,
             finance,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.deleteFile(teacher, {

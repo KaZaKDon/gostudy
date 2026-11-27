@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -26,6 +27,7 @@ export class AccessibilityProgramController {
     }
 
     @Post('offers')
+    @PaidTeacherAction()
     save(
         @CurrentUser() user: SessionUser,
         @Body() input: SaveAccessibilityOfferDto,

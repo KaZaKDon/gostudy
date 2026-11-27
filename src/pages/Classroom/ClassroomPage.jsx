@@ -45,6 +45,7 @@ export function ClassroomPage() {
         lessonId,
         role: viewerRole,
         subscribeSignals: classroomController.subscribeMediaSignals,
+        canParticipate: Boolean(classroomData?.access?.can_join && classroomData?.session?.status === 'active'),
     });
     const classroomBoard = useClassroomBoard({
         lessonId,

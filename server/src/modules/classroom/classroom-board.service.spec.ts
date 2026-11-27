@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { ForbiddenException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -54,7 +56,9 @@ describe('ClassroomBoardService', () => {
             },
         } as unknown as PrismaService;
         const realtime = { publish: vi.fn() } as unknown as ClassroomRealtimeService;
-        const service = new ClassroomBoardService(prisma, realtime);
+        const service = new ClassroomBoardService(prisma, realtime,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
 
         const result = await service.addText(teacher, {
             lesson_id: 12,
@@ -83,6 +87,7 @@ describe('ClassroomBoardService', () => {
         const service = new ClassroomBoardService(
             prisma,
             {} as ClassroomRealtimeService,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.updateText(student, 5, {
@@ -119,7 +124,9 @@ describe('ClassroomBoardService', () => {
         const realtime = {
             publish: vi.fn(),
         } as unknown as ClassroomRealtimeService;
-        const service = new ClassroomBoardService(prisma, realtime);
+        const service = new ClassroomBoardService(prisma, realtime,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
 
         const result = await service.addStroke(teacher, {
             lesson_id: 12,
@@ -140,6 +147,7 @@ describe('ClassroomBoardService', () => {
         const service = new ClassroomBoardService(
             {} as PrismaService,
             {} as ClassroomRealtimeService,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
 
         await expect(service.clear(student, 12))

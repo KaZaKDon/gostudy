@@ -19,7 +19,9 @@ export function useClassroomMedia({
     lessonId,
     role,
     subscribeSignals,
+    canParticipate = true,
 }) {
+    const participationAllowedRef = useRef(canParticipate);
     const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [isMicrophoneEnabled, setIsMicrophoneEnabled] = useState(true);
@@ -184,6 +186,7 @@ export function useClassroomMedia({
     }, []);
 
     const handleSignal = useCallback(async (signal) => {
+        if (!participationAllowedRef.current) return;
         if (!signal || !localStreamRef.current) {
             return;
         }
@@ -248,6 +251,7 @@ export function useClassroomMedia({
     useEffect(() => subscribeSignals(handleSignal), [handleSignal, subscribeSignals]);
 
     const join = useCallback(async (mode = 'camera') => {
+        if (!participationAllowedRef.current) return;
         setStatus('requesting');
         setErrorMessage('');
         closePeer();
@@ -263,6 +267,11 @@ export function useClassroomMedia({
                     audio: true,
                     video: mode === 'camera',
                 });
+            if (!participationAllowedRef.current) {
+                stopStream(stream);
+                setStatus('idle');
+                return;
+            }
             localStreamRef.current = stream;
             localPreviewStreamRef.current = stream;
 
@@ -316,6 +325,11 @@ export function useClassroomMedia({
 
         setStatus('idle');
     }, [closePeer, sendSignal]);
+
+    useEffect(() => {
+        participationAllowedRef.current = canParticipate;
+        if (!canParticipate && (localStreamRef.current || peerRef.current || peerCreationRef.current)) leave();
+    }, [canParticipate, leave]);
 
     useEffect(() => () => {
         closePeer();
@@ -371,7 +385,7 @@ export function useClassroomMedia({
     }, [sendSignal]);
 
     const startScreenShare = useCallback(async () => {
-        if (role !== 'teacher' || !localStreamRef.current) {
+        if (!participationAllowedRef.current || role !== 'teacher' || !localStreamRef.current) {
             return;
         }
 

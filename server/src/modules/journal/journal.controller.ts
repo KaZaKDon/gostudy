@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -29,6 +30,7 @@ export class JournalController {
     }
 
     @Post('result')
+    @PaidTeacherAction()
     saveResult(
         @CurrentUser() user: SessionUser,
         @Body() input: SaveJournalResultDto,

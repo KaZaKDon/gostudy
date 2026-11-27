@@ -1,3 +1,4 @@
+import { SubscriptionAccessController } from './subscription-access.controller';
 import { LiveSubscriptionsService } from './live-subscriptions.service';
 import { AdminSubscriptionsService } from './admin-subscriptions.service';
 import { AdminSubscriptionsController } from './admin-subscriptions.controller';
@@ -16,7 +17,7 @@ import { SubscriptionsService } from './subscriptions.service';
 
 @Module({
     imports: [AuthModule, TariffsModule],
-    controllers: [SubscriptionsController, RobokassaController, LiveSubscriptionsController, SubscriptionReceiptAdminController, AdminSubscriptionsController],
+    controllers: [SubscriptionAccessController, SubscriptionsController, RobokassaController, LiveSubscriptionsController, SubscriptionReceiptAdminController, AdminSubscriptionsController],
     providers: [SubscriptionsService, LiveSubscriptionsService, RobokassaCallbackService, SubscriptionTermsService, RobokassaFiscalClient, SubscriptionReceiptWorker, AdminSubscriptionsService],
 })
 export class SubscriptionsModule {}

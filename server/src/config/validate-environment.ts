@@ -3,6 +3,21 @@ import { isEmailAddress, PLATFORM_EMAIL } from './platform-email';
 export function validateEnvironment(
     environment: Record<string, unknown>,
 ): Record<string, unknown> {
+    const subscriptionAccessEnabled = String(environment.SUBSCRIPTION_ACCESS_ENABLED ?? 'false');
+    const publicCheckout = String(environment.ROBOKASSA_LIVE_ALL_TEACHERS ?? 'false');
+    if (!['true', 'false'].includes(subscriptionAccessEnabled) || !['true', 'false'].includes(publicCheckout)) {
+        throw new Error('SUBSCRIPTION_ACCESS_ENABLED и ROBOKASSA_LIVE_ALL_TEACHERS должны быть true или false.');
+    }
+    if (subscriptionAccessEnabled === 'true') {
+        const startedAt = String(environment.SUBSCRIPTION_ACCESS_STARTED_AT ?? '');
+        if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(startedAt) || !Number.isFinite(Date.parse(startedAt))) {
+            throw new Error('Укажите постоянный SUBSCRIPTION_ACCESS_STARTED_AT в ISO с часовым поясом.');
+        }
+        if (publicCheckout !== 'true' || ['ROBOKASSA_LIVE_ENABLED', 'ROBOKASSA_LIVE_REVIEWED', 'ROBOKASSA_FISCAL_WORKER_ENABLED']
+            .some((key) => String(environment[key]) !== 'true')) {
+            throw new Error('Обязательная подписка требует открытой оплаты для всех преподавателей и включённой обработки чеков.');
+        }
+    }
     const databaseUrl = String(environment.DATABASE_URL || '').trim();
     const port = Number(environment.PORT || 3002);
     const trustProxyHops = Number(environment.TRUST_PROXY_HOPS || 0);

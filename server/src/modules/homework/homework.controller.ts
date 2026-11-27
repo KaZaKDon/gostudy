@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -61,6 +62,7 @@ export class HomeworkController {
 
     @Post()
     @UseInterceptors(FilesInterceptor('files[]', HOMEWORK_MAX_FILES))
+    @PaidTeacherAction()
     create(
         @CurrentUser() user: SessionUser,
         @Body() input: CreateHomeworkDto,
@@ -80,6 +82,7 @@ export class HomeworkController {
     }
 
     @Post('review')
+    @PaidTeacherAction()
     review(
         @CurrentUser() user: SessionUser,
         @Body() input: ReviewHomeworkDto,

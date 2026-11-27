@@ -10,7 +10,7 @@ const tariff = { publication_id: 2, version: 4, title: 'Тариф', price_ruble
     students_included: 2, extra_block_students: 2, extra_block_price_rubles: 400 };
 const user = { id: 3, role: 'TEACHER', email: 'test@example.test', emailVerifiedAt: new Date() };
 const terms = { version: 'a'.repeat(64), documents: [{ path: '/legal/offer', version: '1.3', sha256: 'hash', text: 'Accepted text' }] };
-const settings = { ROBOKASSA_LIVE_ENABLED: 'true', ROBOKASSA_LIVE_REVIEWED: 'true', ROBOKASSA_FISCAL_WORKER_ENABLED: 'true',
+const settings = { ROBOKASSA_LIVE_ALL_TEACHERS: 'false', ROBOKASSA_LIVE_ENABLED: 'true', ROBOKASSA_LIVE_REVIEWED: 'true', ROBOKASSA_FISCAL_WORKER_ENABLED: 'true',
     ROBOKASSA_LIVE_TEACHER_IDS: '3', ROBOKASSA_MERCHANT_LOGIN: 'gostudy',
     ROBOKASSA_LIVE_PASSWORD1: 'live-one', ROBOKASSA_LIVE_PASSWORD2: 'live-two',
     ROBOKASSA_TEST_PASSWORD1: 'test-one', ROBOKASSA_TEST_PASSWORD2: 'test-two' };
@@ -52,10 +52,34 @@ describe('Live subscriptions', () => {
         expect(fields.SignatureValue).toBe(signature(['gostudy', '1790.00', '1', fields.Receipt], 'live-one'));
         expect(tx.subscriptionOrder.create.mock.calls[0][0].data.liveDetails.consent.documents[0].text).toBe('Accepted text');
     });
+    it('accepts an unchanged receipt after JSONB reorders object keys', async () => {
+        const reorder = (value: any): any => Array.isArray(value) ? value.map(reorder)
+            : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).reverse().map(([k, v]) => [k, reorder(v)])) : value;
+        order.liveDetails.receipt = reorder(order.liveDetails.receipt);
+        await expect(service.result(callback())).resolves.toBe('OK1');
+        expect(periods).toHaveLength(1);
+    });
+    it('still rejects a changed receipt after the JSONB comparison fix', async () => {
+        order.liveDetails.receipt.items[0].tax = 'vat20';
+        await expect(service.result(callback())).rejects.toThrow('Снимок тарифа или чека не совпадает');
+        expect(periods).toHaveLength(0);
+    });
+    it('rejects a changed encoded receipt even when its JSON snapshot is unchanged', async () => {
+        order.liveDetails.receiptEncoded += '%20';
+        await expect(service.result(callback())).rejects.toThrow('Снимок тарифа или чека не совпадает');
+        expect(periods).toHaveLength(0);
+    });
     it('rejects stale tariff/terms before persisting an invoice', async () => {
         await expect(checkout(service, 0, 3)).rejects.toThrow('изменились');
         await expect(checkout(service, 0, 4, 'b'.repeat(64))).rejects.toThrow('изменились');
         expect(tx.subscriptionOrder.create).not.toHaveBeenCalled();
+    });
+    it('opens public checkout only through an explicit flag and keeps all safety switches required', () => {
+        expect(liveCheckoutEnabled(config, 99)).toBe(false);
+        config.set('ROBOKASSA_LIVE_ALL_TEACHERS', 'true');
+        expect(liveCheckoutEnabled(config, 99)).toBe(true);
+        config.set('ROBOKASSA_FISCAL_WORKER_ENABLED', 'false');
+        expect(liveCheckoutEnabled(config, 99)).toBe(false);
     });
     it('requires verified teacher, named allowlist, enabled worker and reviewed settings', async () => {
         await expect(service.checkout({ ...user, role: 'STUDENT' } as any, 0, 4, terms.version, {} as any)).rejects.toThrow('преподавателя');
@@ -91,8 +115,9 @@ describe('Live subscriptions', () => {
     it('queues a different paid invoice after the existing period and preserves its seats', async () => {
         await service.result(callback());
         const previous = { ...periods[0] };
+        const receipt = prepaymentReceipt(tariff, 1);
         order = { ...order, id: 2, status: 'pending', extraBlocks: 1, amountKopecks: 139000,
-            liveDetails: { ...order.liveDetails, receipt: prepaymentReceipt(tariff, 1) } };
+            liveDetails: { ...order.liveDetails, receipt, receiptEncoded: encodeURIComponent(JSON.stringify(receipt)) } };
         await service.result(callback('live-two', '1390.00', '2'));
         expect(periods[0]).toEqual(previous); expect(periods[1].startsAt).toEqual(previous.endsAt);
         expect(periods[1].students).toBe(4);

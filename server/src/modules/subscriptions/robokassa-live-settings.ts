@@ -17,5 +17,5 @@ export function liveCheckoutEnabled(config: ConfigService, userId: number): bool
     return config.get('ROBOKASSA_LIVE_ENABLED', 'false') === 'true'
         && config.get('ROBOKASSA_FISCAL_WORKER_ENABLED', 'false') === 'true'
         && config.get('ROBOKASSA_LIVE_REVIEWED', 'false') === 'true'
-        && ids.includes(String(userId));
+        && (config.get('ROBOKASSA_LIVE_ALL_TEACHERS', 'false') === 'true' || ids.includes(String(userId)));
 }

@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -27,7 +29,8 @@ function setup(record: unknown = lesson) {
         { lesson: { findFirst } } as unknown as PrismaService,
         {} as NotificationsService, {} as ClassroomFileStorageService,
         {} as HomeworkService, {} as ClassroomRealtimeService, {} as TeacherFinanceService,
-    );
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
+        );
     return { service, findFirst };
 }
 

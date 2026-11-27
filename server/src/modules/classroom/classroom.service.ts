@@ -1,3 +1,4 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import {
     BadRequestException,
     ConflictException,
@@ -55,6 +56,7 @@ export class ClassroomService {
         private readonly homework: HomeworkService,
         private readonly realtime: ClassroomRealtimeService,
         private readonly finance: TeacherFinanceService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async authorizeRealtime(user: SessionUser, lessonId: number): Promise<void> {
@@ -68,7 +70,7 @@ export class ClassroomService {
 
     private async findMediaLesson(user: SessionUser, lessonId: number) {
         this.requireParticipantRole(user);
-        const lesson = await this.findLesson(this.prisma, lessonId, user);
+        const lesson = await this.findLesson(this.prisma, lessonId, user, true);
         const access = this.accessFor(lesson, user);
 
         if (!access.canJoin || lesson.session?.status !== LessonSessionStatus.ACTIVE) {
@@ -120,7 +122,7 @@ export class ClassroomService {
             }),
             this.homework.listForLesson(user, lesson.id),
         ]);
-        const access = this.accessFor(lesson, user);
+        const access = await this.readableSubscriptionAccess(this.accessFor(lesson, user), lesson.teacherId, user);
 
         return {
             success: true,
@@ -151,7 +153,7 @@ export class ClassroomService {
         const state = await this.prisma.$transaction(async (transaction) => {
             const lesson = await this.findLesson(transaction, input.lesson_id, user);
             let session = lesson.session;
-            let access = this.accessFor(lesson, user);
+            let access = await this.readableSubscriptionAccess(this.accessFor(lesson, user), lesson.teacherId, user, transaction);
             let presenceChanged = false;
 
             if (access.canJoin) {
@@ -216,7 +218,7 @@ export class ClassroomService {
     async start(user: SessionUser, lessonId: number) {
         this.requireTeacher(user, 'Начать урок может только преподаватель');
         const state = await this.prisma.$transaction(async (transaction) => {
-            const lesson = await this.findLesson(transaction, lessonId, user);
+            const lesson = await this.findLesson(transaction, lessonId, user, true);
             const currentAccess = this.accessFor(lesson, user);
             let session = lesson.session;
 
@@ -377,7 +379,7 @@ export class ClassroomService {
         }
 
         const message = await this.prisma.$transaction(async (transaction) => {
-            const lesson = await this.findLesson(transaction, input.lesson_id, user);
+            const lesson = await this.findLesson(transaction, input.lesson_id, user, true);
             const access = this.accessFor(lesson, user);
             if (!access.canChat) {
                 throw new ConflictException(
@@ -409,7 +411,7 @@ export class ClassroomService {
 
     async saveNote(user: SessionUser, input: SaveClassroomNoteDto) {
         this.requireTeacher(user, 'Личные заметки доступны только преподавателю');
-        const lesson = await this.findLesson(this.prisma, input.lesson_id, user);
+        const lesson = await this.findLesson(this.prisma, input.lesson_id, user, true);
         if (lesson.status === LessonStatus.CANCELLED) {
             throw new ConflictException(
                 'Для отменённого урока нельзя сохранить заметку',
@@ -439,7 +441,7 @@ export class ClassroomService {
         files: ClassroomUploadFile[],
     ) {
         this.requireTeacher(user, 'Добавлять материалы может только преподаватель');
-        const lesson = await this.findLesson(this.prisma, lessonId, user);
+        const lesson = await this.findLesson(this.prisma, lessonId, user, true);
         const access = this.accessFor(lesson, user);
         if (!access.canManageFiles) {
             throw new ConflictException(
@@ -582,7 +584,7 @@ export class ClassroomService {
     async shareMaterial(user: SessionUser, input: ShareClassroomMaterialDto) {
         this.requireTeacher(user, 'Управлять показом может только преподаватель');
         const workspace = await this.prisma.$transaction(async (transaction) => {
-            const lesson = await this.findLesson(transaction, input.lesson_id, user);
+            const lesson = await this.findLesson(transaction, input.lesson_id, user, true);
             const access = this.accessFor(lesson, user);
             if (!access.canShareMaterial) {
                 throw new ConflictException(
@@ -673,6 +675,7 @@ export class ClassroomService {
         client: DatabaseClient,
         lessonId: number,
         user: SessionUser,
+        requireSubscription = false,
     ) {
         const lesson = await client.lesson.findFirst({
             where: {
@@ -693,6 +696,7 @@ export class ClassroomService {
         if (!lesson) {
             throw new NotFoundException('Урок не найден');
         }
+        if (requireSubscription) await this.subscriptionAccess.assertCanWork(lesson.teacherId, client);
         return lesson;
     }
 
@@ -742,6 +746,21 @@ export class ClassroomService {
                     studentLastSeenAt: now,
                 },
         });
+    }
+
+    private async readableSubscriptionAccess(
+        access: ClassroomAccess, teacherId: number, user: SessionUser, client: DatabaseClient = this.prisma,
+    ): Promise<ClassroomAccess> {
+        try {
+            await this.subscriptionAccess.assertCanWork(teacherId, client);
+            return access;
+        } catch (error) {
+            if (!(error instanceof ForbiddenException)) throw error;
+            return { ...access, canJoin: false, canStart: false, canChat: false, canManageFiles: false,
+                canShareMaterial: false, isReadOnly: true,
+                reason: user.role === UserRole.TEACHER ? error.message
+                    : 'Рабочий доступ преподавателя приостановлен. История урока доступна. Свяжитесь с преподавателем.' };
+        }
     }
 
     private accessFor(

@@ -1,0 +1,17 @@
+.subscription-access {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+    margin: 0 0 20px;
+    border: 1px solid var(--color-border, #748090);
+    border-radius: 12px;
+    color: inherit;
+    background: var(--color-surface, transparent);
+}
+.subscription-access > div { flex: 1 1 260px; min-width: 0; }
+.subscription-access p { margin: 6px 0 0; line-height: 1.5; font-size: 13px; overflow-wrap: anywhere; }
+.subscription-access--attention { border-color: #c58c42; }
+.subscription-access button { padding: 8px 12px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.subscription-access button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

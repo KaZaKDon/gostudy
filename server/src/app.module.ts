@@ -3,6 +3,7 @@ import { PlatformIdentityModule } from './modules/platform-identity/platform-ide
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
+import { SubscriptionAccessModule } from './common/subscription-access/subscription-access.module';
 import { PrismaModule } from './common/prisma/prisma.module';
 import { validateEnvironment } from './config/validate-environment';
 import { AdminAccountsModule } from './modules/admin-accounts/admin-accounts.module';
@@ -53,6 +54,7 @@ import { StorageQuotaModule } from './modules/storage-quota/storage-quota.module
             validate: validateEnvironment,
         }),
         PrismaModule,
+        SubscriptionAccessModule,
         LegalConsentsModule,
         LessonDisputesModule,
         MailModule,

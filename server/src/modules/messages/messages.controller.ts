@@ -1,3 +1,4 @@
+import { PaidTeacherAction } from '../../common/subscription-access/paid-teacher-action';
 import {
     Body,
     Controller,
@@ -51,6 +52,7 @@ export class MessagesController {
 
     @Post('send')
     @UseInterceptors(FilesInterceptor('files[]', MESSAGE_MAX_FILES))
+    @PaidTeacherAction()
     send(
         @CurrentUser() user: SessionUser,
         @Body() input: SendMessageDto,

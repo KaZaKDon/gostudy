@@ -1,3 +1,4 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import {
     BadRequestException,
     ConflictException,
@@ -40,6 +41,7 @@ export class LessonChangesService {
         private readonly prisma: PrismaService,
         private readonly notifications: NotificationsService,
         private readonly finance: TeacherFinanceService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async requestChange(
@@ -94,6 +96,7 @@ export class LessonChangesService {
             let proposedLessonDate: Date | null = null;
 
             if (requestType === LessonChangeType.RESCHEDULE) {
+                await this.subscriptionAccess.assertCanWork(lesson.teacherId, transaction);
                 proposedLessonDate = await this.parseProposedDate(
                     transaction,
                     user,
@@ -228,6 +231,7 @@ export class LessonChangesService {
                 this.requireChangeableLesson(request.lesson);
 
                 if (request.requestType === LessonChangeType.RESCHEDULE) {
+                    await this.subscriptionAccess.assertCanWork(request.lesson.teacherId, transaction);
                     const proposedLessonDate = request.proposedLessonDate;
 
                     if (!proposedLessonDate || proposedLessonDate <= new Date()) {

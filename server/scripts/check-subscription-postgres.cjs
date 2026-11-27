@@ -33,7 +33,7 @@ async function main() {
         assert.equal((await db.query('SELECT is_test FROM subscription_orders WHERE id=1')).rows[0].is_test, true);
         await assert.rejects(db.query(`INSERT INTO subscription_orders(user_id,amount_kopecks,tariff,extra_blocks,is_test)
             VALUES (1800000000,99000,'{}',0,false)`));
-        prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }, { schema }) });
+        prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString, options: `-c search_path=${schema}` }, { schema }) });
         const config = new ConfigService({ ROBOKASSA_MERCHANT_LOGIN: 'fixture',
             ROBOKASSA_LIVE_PASSWORD1: 'fixture-one', ROBOKASSA_LIVE_PASSWORD2: 'fixture-two',
             ROBOKASSA_LIVE_ENABLED: 'true', ROBOKASSA_LIVE_REVIEWED: 'true', ROBOKASSA_FISCAL_WORKER_ENABLED: 'true',

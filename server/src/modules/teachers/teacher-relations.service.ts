@@ -1,3 +1,5 @@
+import { enrollmentTransaction } from '../../common/subscription-access/enrollment-transaction';
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import {
     ConflictException,
     ForbiddenException,
@@ -31,6 +33,7 @@ export class TeacherRelationsService {
         private readonly prisma: PrismaService,
         private readonly notifications: NotificationsService,
         private readonly homework: HomeworkService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async getTeacherStudents(user: SessionUser): Promise<Record<string, unknown>> {
@@ -150,7 +153,7 @@ export class TeacherRelationsService {
     ): Promise<Record<string, unknown>> {
         this.requireTeacher(user);
 
-        return this.prisma.$transaction(async (transaction) => {
+        return enrollmentTransaction(this.prisma, this.subscriptionAccess, user.id, async (transaction) => {
             const request = await transaction.teacherStudentRequest.findFirst({
                 where: {
                     id: input.request_id,
@@ -186,6 +189,7 @@ export class TeacherRelationsService {
             }
 
             if (input.action === 'accept') {
+                await this.subscriptionAccess.assertCanAddStudent(transaction, user.id, request.studentId);
                 const existing = await transaction.teacherStudent.findUnique({
                     where: {
                         teacherId_studentId_subjectId: {
@@ -253,7 +257,7 @@ export class TeacherRelationsService {
                     : 'Заявка отклонена',
                 status: targetStatus.toLowerCase(),
             };
-        }, { isolationLevel: 'Serializable' });
+        });
     }
 
     async updateRelationStatus(
@@ -262,7 +266,7 @@ export class TeacherRelationsService {
     ): Promise<Record<string, unknown>> {
         this.requireTeacher(user);
 
-        return this.prisma.$transaction(async (transaction) => {
+        return enrollmentTransaction(this.prisma, this.subscriptionAccess, user.id, async (transaction) => {
             const relation = await transaction.teacherStudent.findFirst({
                 where: { id: input.relation_id, teacherId: user.id },
             });
@@ -303,6 +307,10 @@ export class TeacherRelationsService {
                 }
             }
 
+            if (input.action === 'restore') {
+                await this.subscriptionAccess.assertCanAddStudent(transaction, user.id, relation.studentId);
+            }
+
             await transaction.teacherStudent.update({
                 where: { id: relation.id },
                 data: {
@@ -321,7 +329,7 @@ export class TeacherRelationsService {
                     : 'Обучение возобновлено',
                 status: targetStatus.toLowerCase(),
             };
-        }, { isolationLevel: 'Serializable' });
+        });
     }
 
     async getStudentDetails(

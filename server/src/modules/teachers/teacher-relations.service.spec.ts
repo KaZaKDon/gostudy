@@ -1,3 +1,5 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
+import { ConfigService } from '@nestjs/config';
 import { describe, expect, it, vi } from 'vitest';
 
 import { PrismaService } from '../../common/prisma/prisma.service';
@@ -57,6 +59,7 @@ describe('TeacherRelationsService', () => {
             prisma,
             notifications,
             {} as HomeworkService,
+            new SubscriptionAccessService({} as never, new ConfigService({ SUBSCRIPTION_ACCESS_ENABLED: 'false' })),
         );
         const result = await service.respondToRequest(teacher, {
             request_id: 5,

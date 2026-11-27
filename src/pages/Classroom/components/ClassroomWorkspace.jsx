@@ -149,7 +149,7 @@ export function ClassroomWorkspace({
                         onToggleCamera={media.toggleCamera}
                         participantName={participantName}
                         viewerName={viewerName}
-                        isLessonActive={session.status === 'active'}
+                        isLessonActive={session.status === 'active' && access.can_join}
                     />
                 </div>
             </section>
@@ -183,8 +183,8 @@ export function ClassroomWorkspace({
                 <div className="classroom-workspace__screen classroom-workspace__screen--board">
                     <ClassroomBoard
                         board={board}
-                        canDraw={session.status === 'active'}
-                        canClear={role === 'teacher' && session.status === 'active'}
+                        canDraw={session.status === 'active' && access.can_join}
+                        canClear={role === 'teacher' && session.status === 'active' && access.can_join}
                         viewerId={viewerId}
                         isTeacher={role === 'teacher'}
                     />
@@ -215,7 +215,7 @@ export function ClassroomWorkspace({
                         {lesson.duration_minutes} минут
                     </p>
 
-                    {access.reason && session.status !== 'active' && (
+                    {access.reason && (session.status !== 'active' || !access.can_join) && (
                         <p className="classroom-workspace__reason">
                             {access.reason}
                         </p>

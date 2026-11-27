@@ -1,3 +1,4 @@
+import { SubscriptionAccessService } from '../../common/subscription-access/subscription-access.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { publicTeacherProfileWhere } from '../../common/access/teacher-publication-policy';
@@ -38,6 +39,7 @@ export class TeacherDirectoryService {
     constructor(
         private readonly prisma: PrismaService,
         private readonly applicantAccess: TeacherApplicantAccessService,
+        private readonly subscriptionAccess: SubscriptionAccessService,
     ) {}
 
     async findTeachers(
@@ -47,14 +49,17 @@ export class TeacherDirectoryService {
         this.applicantAccess.assertCanBrowse(user);
         const search = query.search?.trim() || '';
         const page = query.page || 1;
-        const where = publicTeacherProfileWhere(query.subject_id ? {
+        const where = publicTeacherProfileWhere({
+            ...this.subscriptionAccess.visibleTeacherWhere(),
+            ...(query.subject_id ? {
             teacherSubjects: {
                 some: {
                     subjectId: query.subject_id,
                     subject: { isActive: true },
                 },
             },
-        } : {});
+        } : {}),
+        });
         const [
             profiles,
             lessonGroups,
